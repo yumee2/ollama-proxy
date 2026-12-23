@@ -11,12 +11,25 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
-func Connect(ctx context.Context) (*mongo.Client, error) {
+type MongoClient struct {
+	client *mongo.Client
+}
+
+func NewMongoClient(ctx context.Context) (*MongoClient, error) {
+	mclient, err := connect(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	return &MongoClient{client: mclient}, nil
+}
+
+func connect(ctx context.Context) (*mongo.Client, error) {
 	const timeout = 5 * time.Second
 
 	uri := strings.TrimSpace(os.Getenv("MONGODB_URI"))
 	if uri == "" {
-		uri = "mongodb://127.0.0.1:27017"
+		uri = "mongodb://127.0.0.1:27017" // TODO: remove it in prod
 	}
 
 	client, err := mongo.Connect(options.Client().ApplyURI(uri))
