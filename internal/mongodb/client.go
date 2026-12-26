@@ -17,17 +17,6 @@ type MongoClient struct {
 	client *mongo.Client
 }
 
-type jobDocument struct {
-	ID        bson.ObjectID `bson:"_id,omitempty"`
-	UserID    bson.ObjectID `bson:"user_id"`
-	Model     string        `bson:"model"`
-	Prompt    string        `bson:"prompt"`
-	Status    string        `bson:"status"`
-	Response  string        `bson:"response,omitempty"`
-	Error     string        `bson:"error,omitempty"`
-	CreatedAt time.Time     `bson:"created_at"`
-}
-
 func NewMongoClient(ctx context.Context) (*MongoClient, error) {
 	mclient, err := connect(ctx)
 	if err != nil {
@@ -82,4 +71,8 @@ func (m *MongoClient) StoreJob(ctx context.Context, prompt string, model string,
 	}
 
 	return job.toJob(), nil
+}
+
+func (m *MongoClient) FetchFirstQueuedJob(ctx context.Context) (domain.Job, error) {
+
 }

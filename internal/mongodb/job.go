@@ -3,9 +3,21 @@ package mongodb
 import (
 	"fmt"
 	"ollama-proxy/internal/domain"
+	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
+
+type jobDocument struct {
+	ID        bson.ObjectID `bson:"_id,omitempty"`
+	UserID    bson.ObjectID `bson:"user_id"`
+	Model     string        `bson:"model"`
+	Prompt    string        `bson:"prompt"`
+	Status    string        `bson:"status"`
+	Response  string        `bson:"response,omitempty"`
+	Error     string        `bson:"error,omitempty"`
+	CreatedAt time.Time     `bson:"created_at"`
+}
 
 func jobToDocument(job domain.Job) (jobDocument, error) {
 	id, err := bson.ObjectIDFromHex(job.ID)
